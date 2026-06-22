@@ -25,7 +25,8 @@
     <div>
       <TagListCard/>
     </div>
-    <ChargingList/>
+    <!-- 注释项目充电榜单 -->
+    <!-- <ChargingList/> -->
     <div>
       <Card title="每日鸡汤" prefix-icon="edit" suffix-icon="rotate" :isRotate="true" :isScale="true" @invoke="soupSub">
         <div class="soup-container">

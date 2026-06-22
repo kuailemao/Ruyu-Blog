@@ -1,8 +1,7 @@
 <template>
   <div class="loading loading-active" v-show="loadingStore.isLoading">
     <div class="load-box">
-      <img class="loading-img" src="https://image.kuailemao.xyz/blog/loading/loading-gif.gif" alt="Loading">
-      <span>比卡丘正在带着数据走向你~~</span>
+      <span>正在加载ing...[]~(￣▽￣)~*</span>
     </div>
   </div>
 </template>
