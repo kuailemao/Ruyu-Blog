@@ -96,8 +96,55 @@ services:
     expose:
       - "6065"
     volumes:
-      - ./webdav/config.yml:/config.yml:ro
+      - ./webdav/config.yml:/config.yml:ro # 只读
       - webdav_data:/data
+    networks:
+      - blog-network
+
+  # Docker Mailserver
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: mailserver
+    hostname: mail.zhuyuxi.xyz
+    restart: unless-stopped
+    ports:
+      - "25:25"      # SMTP
+      - "465:465"    # SMTPS
+      - "587:587"    # Submission
+      - "143:143"    # IMAP
+      - "993:993"    # IMAPS
+    volumes:
+      - mail_data:/var/mail/
+      - mail_state:/var/mail-state/
+      - mail_logs:/var/log/mail/
+      - mail_config:/tmp/docker-mailserver/
+      # SSL证书
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      # 时区
+      TZ: Asia/Shanghai
+      # SSL
+      SSL_TYPE: letsencrypt
+      # 邮件账户
+      ENABLE_SPAMASSASSIN: 1
+      # INFO：病毒扫描,占用内存过多，先注释
+      # ENABLE_CLAMAV: 1
+      ENABLE_FAIL2BAN: 1
+      ENABLE_POSTGREY: 0
+      # DKIM
+      ENABLE_OPENDKIM: 1
+      # POP3
+      ENABLE_POP3: 0
+      # 日志
+      LOG_LEVEL: info
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD-SHELL", "ss -ltn | grep -E ':(25|465|587|143|993)\\b'"]
+      interval: 30s
+      timeout: 3s
+      retries: 5
     networks:
       - blog-network
 
@@ -202,6 +249,10 @@ volumes:
   rabbitmq_data:
   minio_data:
   webdav_data:
+  mail_data:
+  mail_state:
+  mail_logs:
+  mail_config:
 
 # 网络
 networks:
