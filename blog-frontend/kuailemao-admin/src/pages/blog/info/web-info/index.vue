@@ -26,6 +26,8 @@ interface WebsiteInfoType {
   runTime: string
 }
 
+// Partial：WebsiteInfoType这个对象的所有属性变为可选
+// reactive：将对象变为响应式对象
 const formData: Partial<WebsiteInfoType> = reactive(props.info as object)
 const runTime = ref(formData.runTime)
 
