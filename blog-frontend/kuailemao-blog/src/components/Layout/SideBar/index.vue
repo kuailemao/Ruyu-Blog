@@ -25,7 +25,8 @@
     <div>
       <TagListCard/>
     </div>
-    <ChargingList/>
+    <!-- INFO：注释项目充电榜单 -->
+    <!-- <ChargingList/> -->
     <div>
       <Card title="每日鸡汤" prefix-icon="edit" suffix-icon="rotate" :isRotate="true" :isScale="true" @invoke="soupSub">
         <div class="soup-container">
@@ -44,7 +45,7 @@
           <div>运行时长：<span>{{ differenceInDays }} 天</span></div>
           <div>全站字数：<span>{{ useWebsite.webInfo?.wordCount }}</span></div>
           <div>访问次数：<span>{{ useWebsite.webInfo?.visitCount }}</span></div>
-          <div>最后更新：<span>{{ useWebsite.webInfo?.lastUpdateTime }}前</span></div>
+          <div>：<span>{{ useWebsite.webInfo?.lastUpdateTime }}前</span></div>
         </div>
       </Card>
     </div>
